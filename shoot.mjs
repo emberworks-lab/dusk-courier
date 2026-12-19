@@ -53,7 +53,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 await send('Page.enable');
 await send('Runtime.enable');
-await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
+await send('Emulation.setDeviceMetricsOverride', { width: +(process.env.WIDTH||1280), height: +(process.env.HEIGHT||720), deviceScaleFactor: 1, mobile: false });
 
 for (const shot of shots) {
   await send('Page.navigate', { url: GAME + '?shot=' + shot });

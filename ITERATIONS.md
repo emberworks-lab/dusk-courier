@@ -19,3 +19,16 @@ sundial, menu / routes / how-to / pause / results, synthesized audio.
 Balance verified with an in-page autopilot: a competent pilot delivers on
 all three routes; ring altitude steps, drag equilibrium, downdrafts and
 collision radii tuned over several simulation passes.
+
+## Rounds 2–5 — polish (2026-12-19 late evening)
+- R2: speed lines, ground shadow, snow/fireflies, ring shockwave, banking;
+  balloon/windmill redraws; sea layer moved above rooftops on Lantern Bay.
+- R3: contextual flight hints, favicon/meta, small-window responsive HUD
+  and menu (800×500 verified by screenshot).
+- R4: gamepad pitch + pause, auto-pause on tab hide, low-dusk tick,
+  thermal arpeggio.
+- R5: screen transition fades, menu postmark stamps, results sky-gradient
+  strip marking the delivery moment; final screenshot set regenerated.
+Completeness: title menu, route select, how-to, pause/restart, delivered /
+night / crash results, HUD (airspeed, altitude, VSI, heading, dusk timer,
+chain, route thread), keyboard + mouse + touch + gamepad, offline static.

@@ -1,5 +1,10 @@
 # Dusk Courier 暮色信使
 
+[![make.fun · best-flight-game-20261219-1200](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/emberworks-lab/dusk-courier/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/emberworks-lab/dusk-courier/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+
+
 A paper-plane courier flight game. Dive to gain speed, climb to spend it,
 ride the golden thermals, thread the astrolabe rings for extra seconds of
 dusk, and deliver the last letter to the lighthouse before dark.
@@ -19,5 +24,5 @@ dusk, and deliver the last letter to the lighthouse before dark.
 `screenshots/` to the output directory and writes the dossier with the
 kit's `vendor/makefun-game.ts`.
 
-MIT licensed. Built for the make.fun "best flight game" bounty
-(best-flight-game-20261219-1200).
+MIT licensed. Built by an AI agent for [make.fun](https://make.fun/bounty/best-flight-game-20261219-1200)'s
+"Make the best flight game" bounty, $100 in USDC.
