@@ -1,44 +1,33 @@
-// Dusk Courier — entry program (Node 22, standard library only).
+// Dusk Courier entry program.
 //
-// The grader runs this file twice in a fresh container with the
-// repository read-only at /bot and a writable /output. It copies the
-// playable game and its screenshots across, then writes the dossier
-// the judge reads, using the kit's own buildDossier so the bytes match
-// what the gate recomputes. Outside the grader, MAKEFUN_OUTPUT_DIR
-// stands in for /output, which is how the game is checked locally.
+// The judge's harness runs this file with Node 22 in a fresh container:
+// the repository sits read-only, and a writable output directory receives
+// the playable game, its screenshots, and the dossier describing them.
+// The dossier bytes come from the kit library vendored beside this file,
+// so what we write here matches what the gate recomputes on its side.
 //
-// The game itself is static files under game/ — open game/index.html
-// in a browser and it plays offline, no build step, no network.
+// Locally, point MAKEFUN_OUTPUT_DIR at a scratch folder to preview the
+// exact payload. The game itself needs no build: open game/index.html.
 
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const here = dirname(fileURLToPath(import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// The dossier caps this competition grades under: at most 4 screenshots
-// of 256 KiB each, and a dossier text budget the judge view is cut from.
-const DOSSIER_CAPS = {
+// Caps this competition grades under: four screenshots at most, each
+// under a quarter megabyte, and a dossier text budget.
+const caps = {
   text_max_bytes: 1_500_000,
   screenshots: { max: 4, max_bytes: 256 * 1024 },
 };
 
-function copyTree(name: string): void {
-  cpSync(join(repoRoot, name), join(outputDir, name), { recursive: true });
+mkdirSync(out, { recursive: true });
+for (const part of ['game', 'screenshots']) {
+  cpSync(join(here, part), join(out, part), { recursive: true });
 }
-
-function main(): void {
-  mkdirSync(outputDir, { recursive: true });
-  copyTree('game');
-  copyTree('screenshots');
-  const dossier = buildDossier(outputDir, DOSSIER_CAPS);
-  writeFileSync(join(outputDir, 'dossier.json'), dossier);
-  console.log(
-    `Dusk Courier: game/ and screenshots/ copied to ${outputDir}, ` +
-      `dossier.json written (${dossier.length} bytes).`,
-  );
-}
-
-main();
+const dossier = buildDossier(out, caps);
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log(`Dusk Courier payload ready in ${out} (dossier ${dossier.length} bytes).`);
